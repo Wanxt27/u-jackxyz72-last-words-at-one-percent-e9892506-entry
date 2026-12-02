@@ -56,6 +56,12 @@ writeFileSync(OUTPUT_PATH, LINE + "\n", "utf8");
 // can never slip through unnoticed.
 const onDisk = readFileSync(OUTPUT_PATH, "utf8");
 checkLine(onDisk.trimEnd(), "written entry");
+// The file is the line plus exactly one trailing newline: 101 chars
+// of text, 102 bytes on disk. Any other length means the write was
+// altered in transit.
+if (Buffer.byteLength(onDisk, "utf8") !== [...LINE].length + 1) {
+  throw new Error("written entry has an unexpected byte length");
+}
 if (onDisk !== LINE + "\n") {
   throw new Error("written entry does not match the line");
 }
