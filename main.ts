@@ -32,8 +32,11 @@ function checkLine(line: string, where: string): void {
   if (line.trim().length === 0) {
     throw new Error(`${where}: line must contain more than whitespace`);
   }
-  if (line.includes("\n")) {
+  if (line.includes("\n") || line.includes("\r")) {
     throw new Error(`${where}: line must be a single line`);
+  }
+  if (!line.endsWith(".")) {
+    throw new Error(`${where}: line must end with a full stop`);
   }
   if (line !== line.trim()) {
     throw new Error(`${where}: line must not start or end with whitespace`);
